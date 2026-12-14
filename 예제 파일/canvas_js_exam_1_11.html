@@ -270,21 +270,28 @@
                 alert(`저장되었습니다!\nID: ${val}\n기록: ${record}초`);
                 msgBox.style.display = 'none';
 
-                alert("저장성공 : 다음 단원에서는 성공시 rankpage.html 페이지로 이동을 학습합니다.");
+                location.href = "canvas_js_exam_1_11rankpage.html"
             } catch (err) {
                 console.error(err);
                 alert("저장 중 오류가 발생했습니다. 콘솔을 확인하세요.")
             }
 
             msgBox.style.display = 'none';
-              location.reload();
+            resetGame();
         });
 
         cancelBtn.addEventListener('click', () => {
             msgBox.style.display = 'none';
-            location.reload();
+            resetGame();
         });
 
+        function resetGame(){
+            gameStarted=false;
+            stopTime = null;
+            startBtn.style.display='block';
+            x=(drawingBoard.width - 10)/2;
+            y=(drawingBoard.height- 10)/2;
+        }
         
 
     
